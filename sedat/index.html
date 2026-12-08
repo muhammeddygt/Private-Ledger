@@ -1106,6 +1106,8 @@ details.sv-sum[open] summary{color:var(--text);}
       if(i.cardTransfer) return;
       items.push({list:'offbudget', id:i.id, nm:i.ad, cat:'Hesap Dışı', amt:i.tutar, done:!!i.paid});
     });
+    var beforeStart = absIndexFromKey(todayKey()) < 0;   // Ocak 2027 gelmeden yapılacaklar gösterilmez, 1 Ocak'ta kendiliğinden açılır
+    if(beforeStart) items = [];
     var todoItems = items.filter(function(x){return !x.done;});
     var totalTodoCount = items.length;
     var doneCount = totalTodoCount - todoItems.length;
@@ -1113,7 +1115,7 @@ details.sv-sum[open] summary{color:var(--text);}
     var todoHtml = todoItems.length ? todoItems.map(function(t){
       return '<div class="todo-row" data-action="todo-tick" data-list="'+t.list+'" data-id="'+t.id+'" data-key="'+hk+'">'+
         '<span class="tick"></span><span class="nm">'+esc(t.nm)+'<small>'+t.cat+'</small></span><span class="amt">'+fmtShort(t.amt)+'</span></div>';
-    }).join('') : '<div class="empty-note">'+(totalTodoCount ? monthNameFromKey(hk)+' için her şey tamam 🎉' : monthNameFromKey(hk)+' için henüz kalem yok')+'</div>';
+    }).join('') : '<div class="empty-note">'+(beforeStart ? 'Yapılacaklar '+monthNameFromKey(EPOCH_KEY)+' '+yearFromKey(EPOCH_KEY)+'\'da otomatik başlayacak' : totalTodoCount ? monthNameFromKey(hk)+' için her şey tamam 🎉' : monthNameFromKey(hk)+' için henüz kalem yok')+'</div>';
 
     // Geciken borçlar: ödenemedi işaretli ve henüz ödenmemiş kalemler
     var overdue = [];
