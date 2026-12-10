@@ -2084,7 +2084,7 @@ details.sv-sum[open] summary{color:var(--text);}
     var items = [];
     STATE.faturalar.forEach(function(f){ var t=(f.cardTransfers||{})[key]; if(t && !itemOffIn(f,key)) items.push({ad:f.ad, t:t}); });
     (STATE.offBudgetExpenses[key]||[]).forEach(function(o){ if(o.cardTransfer) items.push({ad:o.ad, t:o.cardTransfer}); });
-    if(!items.length) return '';
+    if(!items.length) return '<details class="acc-sub sv-sum" data-acc="xfersum"><summary><span>Karta aktarılanlar · yok</span><span style="color:var(--text-faint); font-family:var(--font-num);">0 TL ›</span></summary><div class="year-note" style="padding:8px 12px;">Bu ay karta aktarılan fatura veya gider yok. Kalemdeki "Kart seç → Karta aktar" ile aktarınca burada listelenir.</div></details>';
     var byCard = {}, order = [], total = 0;
     items.forEach(function(it){
       var k = it.t.cardId+'|'+it.t.targetMonth;
@@ -3544,7 +3544,7 @@ details.sv-sum[open] summary{color:var(--text);}
   fitApp();
 
   /* ===================== BAŞLAT ===================== */
-  var APP_VERSION = 'v65';
+  var APP_VERSION = 'v66';
   (function(){
     var v = document.getElementById('appVer'); if(v) v.textContent = APP_VERSION;
     var ub = document.getElementById('updateBtn');
