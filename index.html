@@ -1800,6 +1800,7 @@ details.sv-sum[open] summary{color:var(--text);}
     '</div>'+
     (debtBreakOpen ? debtBreakHtml(currentMonthKey) : '')+
     savingsSumHtml(currentMonthKey, stT)+
+    cardTransfersSumHtml(currentMonthKey)+
     '<div class="month-total-line"><span class="mtl-l">'+monthNameFromKey(currentMonthKey)+' toplam gider <small>('+((mt.savDep||mt.goldNet)?'birikim hariç':'hepsi dahil')+')</small></span><span class="mtl-v">'+fmtShort(mt.debtDue+mt.faturaTotal+mt.expTotal+mt.offTotal)+'</span></div>'+
     renderSalaryAcc(currentMonthKey)+
     sectionsHtml(currentMonthKey);
@@ -2078,6 +2079,29 @@ details.sv-sum[open] summary{color:var(--text);}
       return esc(card?card.ad:'silinmiş kart')+' <b>'+fmtShort(b.amount)+'</b> <small style="color:var(--text-faint);">('+monthNameFromKey(b.month)+')</small>';
     });
   }
+  // "Karta aktarılanlar" kartı: hangi karta hangi kalem ne kadar aktarıldı (birikim kartı gibi açılır)
+  function cardTransfersSumHtml(key){
+    var items = [];
+    STATE.faturalar.forEach(function(f){ var t=(f.cardTransfers||{})[key]; if(t && !itemOffIn(f,key)) items.push({ad:f.ad, t:t}); });
+    (STATE.offBudgetExpenses[key]||[]).forEach(function(o){ if(o.cardTransfer) items.push({ad:o.ad, t:o.cardTransfer}); });
+    if(!items.length) return '';
+    var byCard = {}, order = [], total = 0;
+    items.forEach(function(it){
+      var k = it.t.cardId+'|'+it.t.targetMonth;
+      if(!byCard[k]){ byCard[k] = {cardId:it.t.cardId, month:it.t.targetMonth, rows:[], sum:0}; order.push(k); }
+      byCard[k].rows.push(it); byCard[k].sum += Number(it.t.amount||0); total += Number(it.t.amount||0);
+    });
+    var names = order.map(function(k){ var c = STATE.debts.filter(function(x){return x.id===byCard[k].cardId;})[0]; return c?c.ad:'silinmiş kart'; });
+    var f0 = function(v){ return fmtShort(v).replace(' TL',''); };
+    var body = '<div class="sum-wrap"><table class="sum-tbl"><thead><tr><th style="text-align:left;">Kalem</th><th>Tutar</th></tr></thead><tbody>'+
+      order.map(function(k,i){
+        var g = byCard[k];
+        return '<tr><td colspan="2" style="text-align:left; color:var(--text-faint); font-size:10px; padding-top:8px;">'+esc(names[i]).toUpperCase()+' · '+monthNameFromKey(g.month).toUpperCase()+' BORCUNA</td></tr>'+
+          g.rows.map(function(r){ return '<tr><td style="text-align:left;">'+esc(r.ad)+'</td><td>'+f0(r.t.amount)+'</td></tr>'; }).join('')+
+          '<tr class="cur"><td style="text-align:left;"><b>Toplam</b></td><td><b>'+f0(g.sum)+'</b></td></tr>';
+      }).join('')+'</tbody></table></div>';
+    return '<details class="acc-sub sv-sum" data-acc="xfersum"><summary><span>Karta aktarılanlar · '+names.filter(function(n,i){return names.indexOf(n)===i;}).map(esc).join(', ')+'</span><span style="color:var(--amber); font-family:var(--font-num);">'+fmtShort(total)+' ›</span></summary>'+body+'</details>';
+  }
   function renderFaturalarAcc(key){
     var creditCards = sortedVisible(STATE.debts).filter(function(d){return d.tur==='kredi_karti';});
     var total = 0, grand = 0, trTotal = 0, rows = '', offItems = [], trList = [];
@@ -2103,7 +2127,7 @@ details.sv-sum[open] summary{color:var(--text);}
       rows += f.repeat ? repeatRowHtml('faturalar',f.id,key) : eqRowHtml('faturalar',f.id,key);
     });
     return '<details class="acc" data-acc="faturalar"><summary><span class="acc-name"><span class="acc-ico">🧾</span>Faturalar</span><span class="acc-right"><span class="acc-amt">'+(trTotal>0.5 ? fmtShort(total).replace(' TL','')+' / '+fmtShort(grand) : fmtShort(total))+'</span>'+secMoveHtml('faturalar')+'<span class="acc-chev">›</span></span></summary>'+
-      '<div class="acc-body">'+(trTotal>0.5 ? '<div class="year-note" style="margin:0 0 8px;">Toplam fatura <b>'+fmtShort(grand)+'</b> · karta aktarılan <b>'+fmtShort(trTotal)+'</b> · bu ay hesaptan çıkan <b>'+fmtShort(total)+'</b><br>Karta aktarılan: '+cardTransferLines(trList).join(' · ')+'</div>' : '')+rows+'<button class="add-row-btn" data-action="qa-open" data-kind="bill" data-key="'+key+'">+ Fatura Ekle</button>'+eqAllBtn('faturalar',key)+offPanelHtml('faturalar',offItems,key)+'<div id="qa-slot-bill"></div></div></details>';
+      '<div class="acc-body">'+''+rows+'<button class="add-row-btn" data-action="qa-open" data-kind="bill" data-key="'+key+'">+ Fatura Ekle</button>'+eqAllBtn('faturalar',key)+offPanelHtml('faturalar',offItems,key)+'<div id="qa-slot-bill"></div></div></details>';
   }
 
   function renderGiderlerAcc(key){
@@ -2165,7 +2189,7 @@ details.sv-sum[open] summary{color:var(--text);}
       if(item.recurId) rows += repeatRowHtml('ob',item.id,key);
     });
     return '<details class="acc" data-acc="offbudget"><summary><span class="acc-name"><span class="acc-ico">🛍</span>Hesap Dışı Giderler</span><span class="acc-right"><span class="acc-amt">'+(trTotal>0.5 ? fmtShort(total).replace(' TL','')+' / '+fmtShort(grand) : fmtShort(total))+'</span>'+secMoveHtml('offbudget')+'<span class="acc-chev">›</span></span></summary>'+
-      '<div class="acc-body">'+(trTotal>0.5 ? '<div class="year-note" style="margin:0 0 8px;">Karta aktarılan: '+cardTransferLines(trListO).join(' · ')+'</div>' : '')+(rows||'<div class="empty-note">Harcama yok</div>')+'<button class="add-row-btn" data-action="qa-open" data-kind="ob" data-key="'+key+'">+ Harcama Ekle</button><div id="qa-slot-ob"></div></div></details>';
+      '<div class="acc-body">'+(rows||'<div class="empty-note">Harcama yok</div>')+'<button class="add-row-btn" data-action="qa-open" data-kind="ob" data-key="'+key+'">+ Harcama Ekle</button><div id="qa-slot-ob"></div></div></details>';
   }
   function paidTickBtnOff(item,key){
     var on = !!item.paid;
@@ -3520,7 +3544,7 @@ details.sv-sum[open] summary{color:var(--text);}
   fitApp();
 
   /* ===================== BAŞLAT ===================== */
-  var APP_VERSION = 'v63';
+  var APP_VERSION = 'v64';
   (function(){
     var v = document.getElementById('appVer'); if(v) v.textContent = APP_VERSION;
     var ub = document.getElementById('updateBtn');
