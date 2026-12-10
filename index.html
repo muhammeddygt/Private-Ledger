@@ -2100,7 +2100,7 @@ details.sv-sum[open] summary{color:var(--text);}
           g.rows.map(function(r){ return '<tr><td style="text-align:left;">'+esc(r.ad)+'</td><td>'+f0(r.t.amount)+'</td></tr>'; }).join('')+
           '<tr class="cur"><td style="text-align:left;"><b>Toplam</b></td><td><b>'+f0(g.sum)+'</b></td></tr>';
       }).join('')+'</tbody></table></div>';
-    return '<details class="acc-sub sv-sum" data-acc="xfersum"><summary><span>Karta aktarılanlar · '+names.filter(function(n,i){return names.indexOf(n)===i;}).map(esc).join(', ')+'</span><span style="color:var(--amber); font-family:var(--font-num);">'+fmtShort(total)+' ›</span></summary>'+body+'</details>';
+    return '<details class="acc-sub sv-sum" data-acc="xfersum"><summary><span>Karta aktarılanlar · '+items.length+' kalem</span><span style="color:var(--amber); font-family:var(--font-num);">'+fmtShort(total)+' ›</span></summary>'+body+'</details>';
   }
   function renderFaturalarAcc(key){
     var creditCards = sortedVisible(STATE.debts).filter(function(d){return d.tur==='kredi_karti';});
@@ -3544,7 +3544,7 @@ details.sv-sum[open] summary{color:var(--text);}
   fitApp();
 
   /* ===================== BAŞLAT ===================== */
-  var APP_VERSION = 'v64';
+  var APP_VERSION = 'v65';
   (function(){
     var v = document.getElementById('appVer'); if(v) v.textContent = APP_VERSION;
     var ub = document.getElementById('updateBtn');
