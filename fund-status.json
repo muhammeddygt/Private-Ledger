@@ -1,7 +1,11 @@
 {
  "code": "VFK",
- "source": "TEFAS",
+ "source": "fon sayfası",
  "count": 40,
  "last": "2026-12-11",
- "log": []
+ "log": [
+  "www.tefas.gov.tr: JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+  "marketvisuals: 2026-12-11 6.074",
+  "ekofin: fiyat bulunamadı"
+ ]
 }

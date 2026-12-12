@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-11T22:23:17Z",
+"updated": "2026-12-12T09:11:10Z",
 "funds": {
 "VFK": {
 "unvan": "ZİRAAT PORTFÖY İKİNCİ KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU",
@@ -2111,5 +2111,36 @@
 }
 },
 "rejected": [],
-"log": []
+"log": [
+"KTN: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"KTV: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"RBT: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"RBV: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"ZPE: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"VHS: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"KPC: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"RBH: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"TIL: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"KH1: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"GKV: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"YHK: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"TCA: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"VLT: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"KZL: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"LKF: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"GOL: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"KCR: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"ZPF: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"ZP6: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"ZP9: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"KDL: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"KTT: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"CKS: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"ZBI: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"ZCK: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"KDE: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"KCV: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"GPF: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)",
+"KTJ: TEFAS JSONDecodeError  Expecting value: line 1 column 1 (char 0)"
+]
 }
