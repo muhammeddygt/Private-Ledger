@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-16T16:21:45Z",
+"updated": "2026-12-16T23:17:09Z",
 "funds": {
 "VFK": {
 "unvan": "ZİRAAT PORTFÖY İKİNCİ KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU",
@@ -2077,5 +2077,7 @@
 }
 },
 "rejected": [],
-"log": []
+"log": [
+"KDL: TEFAS RemoteDisconnected  Remote end closed connection without response"
+]
 }
