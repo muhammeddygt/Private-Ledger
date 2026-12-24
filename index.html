@@ -2203,7 +2203,7 @@ details.sv-sum[open] summary{color:var(--text);}
     var closedUpto = addMonths(openKey,-1);
     var totalStart = totalStartValue(STATE);
     var kalan = 0;
-    STATE.debts.concat(STATE.ekBorclular).forEach(function(d){ kalan += itemBalanceAt(d, closedUpto); });
+    STATE.debts.concat(STATE.ekBorclular).forEach(function(d){ kalan += liveBalance(d); });
     var pct = totalStart>0 ? Math.max(0,Math.min(100,Math.round((1-(kalan/totalStart))*100))) : 0;
     var count = sortedVisible(STATE.debts).length + sortedVisible(STATE.ekBorclular).length;
 
@@ -2220,8 +2220,17 @@ details.sv-sum[open] summary{color:var(--text);}
       var done = Math.max(0, Math.min(total, Math.floor((d.baslangic-bal)/tk + 0.01)));
       return {done:done, total:total, left:total-done};
     }
+    // Kredi kartı: ödemeden sonra yapılan harcama ve kapanmış ayın sonrasına aktarılan fatura/giderler limiti hemen kullanır,
+    // bu yüzden "güncel borç" = ay sonu bakiyesi + bekleyen harcama + sonraki aya aktarılanlar.
+    function liveExtra(d){
+      if(d.tur!=='kredi_karti' || absIndexFromKey(d.startMonthKey) > absIndexFromKey(closedUpto)) return {pend:0, tr:0, sum:0};
+      var ser = calcDebtSeries(STATE,d,closedUpto), pend = (ser.pendOut&&ser.pendOut[closedUpto])||0;
+      var nk = addMonths(closedUpto,1), tr = transferredBillsForCard(STATE,d.id,nk) + transferredOffBudgetForCard(STATE,d.id,nk);
+      return {pend:pend, tr:tr, sum:pend+tr};
+    }
+    function liveBalance(d){ return itemBalanceAt(d, closedUpto) + liveExtra(d).sum; }
     function cardHtml(listName, d, badge){
-      var bal = itemBalanceAt(d, closedUpto);
+      var bal0 = itemBalanceAt(d, closedUpto), lx = liveExtra(d), bal = bal0 + lx.sum;
       var ins = installmentInfo(d, bal);
       var pill = ins ? '<span class="tk-pill" title="'+ins.done+' / '+ins.total+' taksit ödendi">'+ins.done+'/'+ins.total+'</span>' : '';
       var leftTxt = ins ? ' · '+(ins.left>0 ? ins.left+' taksit kaldı' : 'taksitler bitti') : '';
@@ -2236,11 +2245,13 @@ details.sv-sum[open] summary{color:var(--text);}
       if(d.tur==='kredi_karti' || d.tur==='kmh') fields += '<label>Faiz % (varsayılan)<input type="text" inputmode="decimal" '+f+' data-field="faizYuzde" value="'+editVal(d.faizYuzde)+'"></label>';
       var limHtml = '';
       if((d.tur==='kredi_karti'||d.tur==='kmh') && Number(d.limit)>0){
-        var serL = calcDebtSeries(STATE,d,closedUpto), pendL = (serL.pendOut&&serL.pendOut[closedUpto])||0;
-        var used = Math.max(0,bal+pendL), lim = Number(d.limit), over = used-lim;
+        var used = Math.max(0,bal), lim = Number(d.limit), over = used-lim;
         limHtml = '<div class="debt-sub" style="'+(over>0?'color:var(--red);':'')+'">'+(over>0 ? 'limit aşımı '+fmtShort(over) : 'kalan limit '+fmtShort(lim-used))+' / limit '+fmtShort(lim)+'</div>';
       }
-      var done = bal<=0 && absIndexFromKey(d.startMonthKey) <= absIndexFromKey(closedUpto);
+      if(lx.sum>0.5){
+        limHtml += '<div class="debt-sub" style="color:var(--text-faint);">ödeme sonrası kalan '+fmtShort(bal0)+(lx.pend>0.5?' + harcama '+fmtShort(lx.pend):'')+(lx.tr>0.5?' + karta aktarılan '+fmtShort(lx.tr):'')+'</div>';
+      }
+      var done = bal<=0.005 && absIndexFromKey(d.startMonthKey) <= absIndexFromKey(closedUpto);
       return '<div class="debt-card"><div class="debt-top"><div style="min-width:0;"><div class="debt-name-input" style="font-weight:600;">'+esc(d.ad)+(done?' <span style="color:var(--acc); font-size:10px;">✓ bitti</span>':'')+'</div><div class="debt-badge">'+badge+' · başlangıç '+monthNameFromKey(d.startMonthKey)+' '+yearFromKey(d.startMonthKey)+'</div></div>'+
         '<div class="debt-bal">'+pill+fmt(bal)+'<div class="debt-sub">başlangıç '+fmtShort(d.baslangic)+'</div>'+limHtml+'</div></div>'+
         '<div class="prog-track"><div class="prog-fill" style="width:'+p+'%"></div></div>'+
@@ -2262,7 +2273,7 @@ details.sv-sum[open] summary{color:var(--text);}
       if(!items.length) return;
       var grpStart = 0, grpNow = 0, inner = '';
       items.forEach(function(d){
-        grpStart += Number(d.baslangic||0); grpNow += itemBalanceAt(d, closedUpto);
+        grpStart += Number(d.baslangic||0); grpNow += liveBalance(d);
         var extra = d.tur==='kredi_karti' ? 'asg %'+fieldMonthly(d,'asgariYuzde',currentMonthKey)+' · faiz %'+fieldMonthly(d,'faizYuzde',currentMonthKey)
           : d.tur==='kmh' ? 'faiz %'+fieldMonthly(d,'faizYuzde',currentMonthKey)
           : d.tur==='kredi' ? 'taksit '+fmtShort(fieldMonthly(d,'taksit',currentMonthKey)) : 'manuel takip';
@@ -3544,7 +3555,7 @@ details.sv-sum[open] summary{color:var(--text);}
   fitApp();
 
   /* ===================== BAŞLAT ===================== */
-  var APP_VERSION = 'v66';
+  var APP_VERSION = 'v67';
   (function(){
     var v = document.getElementById('appVer'); if(v) v.textContent = APP_VERSION;
     var ub = document.getElementById('updateBtn');
