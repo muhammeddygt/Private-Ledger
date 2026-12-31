@@ -1,7 +1,11 @@
 {
  "code": "VFK",
- "source": "TEFAS",
+ "source": "yok",
  "count": 53,
  "last": "2026-12-30",
- "log": []
+ "log": [
+  "www.tefas.gov.tr: URLError  <urlopen error timed out>",
+  "marketvisuals: URLError <urlopen error [Errno 101] Network is unreachable>",
+  "ekofin: HTTPError HTTP Error 403: Forbidden"
+ ]
 }

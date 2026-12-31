@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-30T13:09:28Z",
+"updated": "2026-12-31T01:01:30Z",
 "funds": {
 "VFK": {
 "unvan": "ZİRAAT PORTFÖY İKİNCİ KISA VADELİ KİRA SERTİFİKALARI KATILIM (TL) FONU",
@@ -2077,5 +2077,36 @@
 }
 },
 "rejected": [],
-"log": []
+"log": [
+"KTN: TEFAS URLError  <urlopen error timed out>",
+"KTV: TEFAS URLError  <urlopen error timed out>",
+"RBT: TEFAS URLError  <urlopen error timed out>",
+"RBV: TEFAS URLError  <urlopen error timed out>",
+"ZPE: TEFAS URLError  <urlopen error timed out>",
+"VHS: TEFAS URLError  <urlopen error timed out>",
+"KPC: TEFAS URLError  <urlopen error timed out>",
+"RBH: TEFAS URLError  <urlopen error timed out>",
+"TIL: TEFAS URLError  <urlopen error timed out>",
+"KH1: TEFAS URLError  <urlopen error timed out>",
+"GKV: TEFAS URLError  <urlopen error timed out>",
+"YHK: TEFAS URLError  <urlopen error timed out>",
+"TCA: TEFAS URLError  <urlopen error timed out>",
+"VLT: TEFAS URLError  <urlopen error timed out>",
+"KZL: TEFAS URLError  <urlopen error timed out>",
+"LKF: TEFAS URLError  <urlopen error timed out>",
+"GOL: TEFAS URLError  <urlopen error timed out>",
+"KCR: TEFAS URLError  <urlopen error timed out>",
+"ZPF: TEFAS URLError  <urlopen error timed out>",
+"ZP6: TEFAS URLError  <urlopen error timed out>",
+"ZP9: TEFAS URLError  <urlopen error timed out>",
+"KDL: TEFAS URLError  <urlopen error timed out>",
+"KTT: TEFAS URLError  <urlopen error timed out>",
+"CKS: TEFAS URLError  <urlopen error timed out>",
+"ZBI: TEFAS URLError  <urlopen error timed out>",
+"ZCK: TEFAS URLError  <urlopen error timed out>",
+"KDE: TEFAS URLError  <urlopen error timed out>",
+"KCV: TEFAS URLError  <urlopen error timed out>",
+"GPF: TEFAS URLError  <urlopen error timed out>",
+"KTJ: TEFAS URLError  <urlopen error timed out>"
+]
 }
