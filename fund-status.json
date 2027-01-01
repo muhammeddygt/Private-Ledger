@@ -1,7 +1,11 @@
 {
  "code": "VFK",
- "source": "TEFAS",
+ "source": "fon sayfası",
  "count": 54,
  "last": "2026-12-31",
- "log": []
+ "log": [
+  "www.tefas.gov.tr: URLError  <urlopen error timed out>",
+  "marketvisuals: 2026-12-24 6.152",
+  "ekofin: HTTPError HTTP Error 403: Forbidden"
+ ]
 }
